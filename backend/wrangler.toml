@@ -1,0 +1,27 @@
+name = "stockpulse-backend"
+main = "src/index.ts"
+compatibility_date = "2024-12-01"
+
+# ── D1 Database ────────────────────────────────────────────
+[[d1_databases]]
+binding = "DB"
+database_name = "stockpulse-db"
+database_id = "a279d26a-1e1e-4ca1-8a9f-3a6aec7c4d33"
+
+# ── KV Namespace (cache) ──────────────────────────────────
+[[kv_namespaces]]
+binding = "CACHE"
+id = "470b905309e84fa69b0af1924fe79ad4"
+
+# ── Cron Triggers ──────────────────────────────────────────
+[triggers]
+crons = ["*/15 9-16 * * 1-5", "0 18 * * 1-5", "0 0 * * 0"]
+
+# Cron schedule explanation:
+# */15 9-16 * * 1-5  → Every 15 min during US market hours (9am-4pm ET, Mon-Fri) — refresh quotes + check alerts
+# 0 18 * * 1-5       → Daily 6pm ET on weekdays — refresh daily OHLCV
+# 0 0 * * 0           → Weekly Sunday midnight — refresh fundamentals
+
+# ── Secrets (set via `wrangler secret put`) ────────────────
+# JWT_SECRET
+# ALPHA_VANTAGE_API_KEY
